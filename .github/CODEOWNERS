@@ -1,0 +1,6 @@
+# The CI, the verification tools and the license files change only with the owner's review. Branch protection on
+# main requires code owner reviews, so a pull request that touches these paths cannot be merged automatically.
+/.github/ @heliodcf
+/tools/ @heliodcf
+/LICENSE @heliodcf
+/CITATION.cff @heliodcf

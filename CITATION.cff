@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these studies, their code or their figures, please cite them as below."
+title: "AI in Practice: a model evaluation lab"
+abstract: "Reproducible experiments evaluating how AI models behave. Each study is one folder: an approved, hashed plan with a record of whether it preceded data collection, paired comparisons on the same items reported with statistical tests and confidence intervals, declared limitations, and a notebook that recomputes the statistical results offline from the published per-item observations."
+type: software
+authors:
+  - family-names: Cunha
+    given-names: Hélio
+repository-code: "https://github.com/heliodcf/ai-in-practice"
+url: "https://github.com/heliodcf/ai-in-practice"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-12-22"
+keywords:
+  - AI evaluation
+  - model evaluation
+  - large language models
+  - reproducibility
+  - pre-registration
+  - statistical testing

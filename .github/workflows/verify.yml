@@ -1,0 +1,81 @@
+name: verify
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # A pull request may change only experiment folders, table rows of the README index and new lines of
+      # PREREGISTRATIONS.md. The CI itself (.github/), tools/, LICENSE and CITATION.cff change only through the
+      # owner (CODEOWNERS and branch protection; see "How this repository is protected" in README.md).
+      - name: Only experiment folders, the index and the pre-registration anchors
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          changed="$(git diff --name-only --no-renames "origin/${BASE_REF}...HEAD")"
+          printf 'Changed paths:\n%s\n' "${changed:-none}"
+          outside="$(printf '%s\n' "$changed" | grep -v '^$' | grep -Ev '^([0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*/.+|README\.md|PREREGISTRATIONS\.md)$' || true)"
+          relative="$(printf '%s\n' "$changed" | grep -E '(^|/)\.\.?(/|$)' || true)"
+          if [ -n "$outside$relative" ]; then
+            printf 'Not allowed in a pull request (only NNN-slug/, README.md and PREREGISTRATIONS.md):\n%s\n%s\n' "$outside" "$relative"
+            exit 1
+          fi
+          readme="$(git diff --unified=0 --no-color --no-renames "origin/${BASE_REF}...HEAD" -- README.md | awk 'h && /^[+-]/; /^@@/ {h=1}' | grep -Ev '^[+-](\|.*\||No experiment has been published yet\.)$' || true)"
+          if [ -n "$readme" ]; then
+            printf 'README.md: only rows of the experiments table may change:\n%s\n' "$readme"
+            exit 1
+          fi
+          anchors="$(git diff --unified=0 --no-color --no-renames "origin/${BASE_REF}...HEAD" -- PREREGISTRATIONS.md | awk 'h && /^[+-]/; /^@@/ {h=1}' | grep -Ev '^\+- [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9a-f]{64}$' || true)"
+          if [ -n "$anchors" ]; then
+            printf 'PREREGISTRATIONS.md: only new lines "- YYYY-MM-DD <sha256>" may be added:\n%s\n' "$anchors"
+            exit 1
+          fi
+      - name: Changed experiment folders
+        id: folders
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          list="$(git diff --name-only --no-renames "origin/${BASE_REF}...HEAD" | { grep -E '^[0-9]{3}-[a-z0-9-]+/' || true; } | cut -d/ -f1 | sort -u | tr '\n' ' ')"
+          echo "Changed folders: ${list:-none}"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Manifest and allowed files
+        env:
+          FOLDERS: ${{ steps.folders.outputs.list }}
+        run: |
+          for d in $FOLDERS; do python3 -I tools/verify_folder.py "$d"; done
+      # analysis.py and the notebook cells that print REPRODUCED and CLAIMS CHECKED must be the pinned ones, and run
+      # before any other code cell.
+      - name: Pinned analysis code and notebook cells
+        env:
+          FOLDERS: ${{ steps.folders.outputs.list }}
+        run: |
+          for d in $FOLDERS; do python3 -I tools/check_notebook.py pins "$d"; done
+      - name: Build the notebook image (network only here)
+        run: docker build -f .github/notebook/Dockerfile --build-arg LOCK=requirements.lock -t notebook:ci .github/notebook
+      - name: Re-run each notebook offline
+        env:
+          FOLDERS: ${{ steps.folders.outputs.list }}
+        run: |
+          for d in $FOLDERS; do
+            cp -r "$d" "/tmp/$d"
+            rm -f "/tmp/$d"/figures/*.png
+            chmod -R a+rwX "/tmp/$d"
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+              --memory 2g --memory-swap 2g --pids-limit 256 --cpus 2 \
+              --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 --env HOME=/tmp \
+              --user 1000:1000 --mount "type=bind,src=/tmp/$d,dst=/work" notebook:ci \
+              --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
+            python3 -I tools/check_notebook.py outputs "/tmp/$d" "$d"
+          done
