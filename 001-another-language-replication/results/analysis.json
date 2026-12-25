@@ -1,0 +1,639 @@
+{
+  "schema": "ai-in-practice.analysis/1",
+  "experiment_id": "another-language-replication",
+  "run_id": "run-e4dbf2082634",
+  "confidence_level": 0.975,
+  "validation": {
+    "status": "warn",
+    "issues": [
+      {
+        "level": "warn",
+        "code": "multiplicity_default",
+        "message": "multiplicity uses the earlier {method, family} form, which declares no families: the default applies: Holm over one family (confirmatory) with the 2 confirmatory analyses that have a p-value, alpha 0.05"
+      },
+      {
+        "level": "warn",
+        "code": "multiplicity_legacy_family_differs",
+        "message": "the declared Holm family has 4 analyses; 2 of them are not a confirmatory test with a p-value and 0 tested analyses are not in it. Holm runs on the tests that have a p-value (m = 2); the declared size is in additional_analysis as a sensitivity convention"
+      },
+      {
+        "level": "warn",
+        "code": "equivalence_level_from_plan",
+        "message": "2 equivalence margins judged on intervals at the level fixed in the plan (confidence_level 0.975). The plan declares no multiplicity families, so the engine applied no additional adjustment, to avoid adjusting twice. Whether that level accounts for the 2 claims is for the plan to say, not the engine"
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed_with_warning",
+    "derived_from": "validation.status",
+    "note": "status of the execution of the engine, not a result of the study: the scientific conclusion is study_decision.outcome"
+  },
+  "plan_coverage": {
+    "track": "legacy",
+    "track_source": "legacy_allowlist",
+    "criterion": "current by default; legacy only when the sha256 of the plan file is in the list of historical plans (legacy_plans.json) and the plan carries neither multiplicity families nor decision_rules",
+    "plan_sha256": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+    "legacy_plan": "historical plan debb2200c003",
+    "unknown_fields": [],
+    "defaults_applied": {
+      "multiplicity.families": "one family (confirmatory) at alpha 0.05, see multiplicity"
+    },
+    "direction": {
+      "declared": "two-sided",
+      "executed": "two-sided"
+    }
+  },
+  "collection_check": {
+    "track": "legacy",
+    "verdict": "not_verifiable",
+    "checks": [
+      {
+        "check": "models",
+        "planned": [
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ],
+        "observed": {
+          "manifest": [
+            "gpt-6-luna",
+            "gpt-6.2-sol"
+          ],
+          "observations": [
+            "gpt-6-luna",
+            "gpt-6.2-sol"
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "check": "conditions",
+        "planned": [
+          "en",
+          "pt"
+        ],
+        "observed": {
+          "manifest": [
+            "en",
+            "pt"
+          ],
+          "observations": [
+            "en",
+            "pt"
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "check": "n_items",
+        "planned": 200,
+        "observed": {
+          "manifest": 200,
+          "observations": 200,
+          "per_cell": {
+            "min": 200,
+            "max": 200
+          }
+        },
+        "verdict": "match"
+      },
+      {
+        "check": "item_ids",
+        "planned": "the same item ids in every model and condition",
+        "observed": {
+          "items": 200,
+          "cells": 4,
+          "incomplete_cells": []
+        },
+        "verdict": "match"
+      },
+      {
+        "check": "duplicates",
+        "planned": 0,
+        "observed": 0,
+        "verdict": "match"
+      },
+      {
+        "check": "repetitions",
+        "planned": 1,
+        "observed": {
+          "manifest": 1,
+          "more_than_planned": 0,
+          "fewer_than_planned": 0
+        },
+        "verdict": "match"
+      },
+      {
+        "check": "dataset_version",
+        "planned": "datasets-server rows, configs eng_Latn and por_Latn, split test (fallback: config default, split per language)",
+        "observed": null,
+        "verdict": "not_verifiable"
+      },
+      {
+        "check": "responses",
+        "planned": "one observation per call to a model; calls that download data are not observations and are not among the inputs of the engine",
+        "observed": {
+          "observations": 800,
+          "ok": 800,
+          "technical_error": 0,
+          "invalid": 0
+        },
+        "verdict": "reported"
+      },
+      {
+        "check": "exclusions",
+        "planned": {
+          "technical_error": "exclude_pair",
+          "invalid": "count_as_wrong"
+        },
+        "observed": [
+          {
+            "analysis_id": "accuracy.gpt-6-luna",
+            "pairs": 200,
+            "analysed": 200,
+            "excluded_by_status": {
+              "technical_error": 0,
+              "invalid": 0
+            },
+            "invalid_counted_as_wrong": 0,
+            "verdict": "match"
+          },
+          {
+            "analysis_id": "accuracy.gpt-6.2-sol",
+            "pairs": 200,
+            "analysed": 200,
+            "excluded_by_status": {
+              "technical_error": 0,
+              "invalid": 0
+            },
+            "invalid_counted_as_wrong": 0,
+            "verdict": "match"
+          },
+          {
+            "analysis_id": "input_tokens.gpt-6-luna",
+            "pairs": 200,
+            "analysed": 200,
+            "excluded_by_status": {
+              "technical_error": 0,
+              "invalid": 0
+            },
+            "invalid_counted_as_wrong": 0,
+            "verdict": "match"
+          },
+          {
+            "analysis_id": "input_tokens.gpt-6.2-sol",
+            "pairs": 200,
+            "analysed": 200,
+            "excluded_by_status": {
+              "technical_error": 0,
+              "invalid": 0
+            },
+            "invalid_counted_as_wrong": 0,
+            "verdict": "match"
+          }
+        ],
+        "verdict": "match"
+      }
+    ]
+  },
+  "multiplicity": {
+    "method": "holm",
+    "alpha": 0.05,
+    "source": "default",
+    "families": [
+      {
+        "id": "confirmatory",
+        "analyses": [
+          "accuracy.gpt-6-luna",
+          "accuracy.gpt-6.2-sol"
+        ],
+        "m": 2
+      }
+    ],
+    "legacy_declaration": {
+      "method": "holm",
+      "family": [
+        "accuracy.gpt-6-luna",
+        "accuracy.gpt-6.2-sol",
+        "input_tokens.gpt-6-luna",
+        "input_tokens.gpt-6.2-sol"
+      ]
+    }
+  },
+  "study_decision": {
+    "schema": null,
+    "source": "none",
+    "outcome": null,
+    "reason": "not_declared_legacy",
+    "clauses": [],
+    "interval_roles": []
+  },
+  "additional_analysis": [
+    {
+      "kind": "holm",
+      "pre_registered": false,
+      "id": "holm_declared_family_size",
+      "status": "sensitivity_convention",
+      "label": "sensitivity convention, not pre-registered in this form: Holm with m = the size of the declared family, the analyses without a p-value ranked last (an upper bound of each adjusted p-value). The decision of each test uses m = the tests that have a p-value",
+      "family": {
+        "id": "confirmatory",
+        "declared": [
+          "accuracy.gpt-6-luna",
+          "accuracy.gpt-6.2-sol",
+          "input_tokens.gpt-6-luna",
+          "input_tokens.gpt-6.2-sol"
+        ],
+        "analyses": [
+          "accuracy.gpt-6-luna",
+          "accuracy.gpt-6.2-sol"
+        ],
+        "m": 4
+      },
+      "alpha": 0.05,
+      "alpha_source": "default of the engine: the plan declares no alpha",
+      "results": [
+        {
+          "analysis_id": "accuracy.gpt-6-luna",
+          "p_value": 0.0390625,
+          "p_holm": 0.15625,
+          "decision": "not_rejected"
+        },
+        {
+          "analysis_id": "accuracy.gpt-6.2-sol",
+          "p_value": 0.625,
+          "p_holm": 1.0,
+          "decision": "not_rejected"
+        }
+      ]
+    }
+  ],
+  "historical_decision": {
+    "source": "legacy_plan",
+    "note": "what the historical plan decides with, as computed: the raw p-value of each confirmatory test and each equivalence margin on the intervals at the level of the plan (margins and level come from the plan). The plan pre-registered Holm in the earlier form: the method comes from the plan; alpha 0.05 is the default of the engine, because that form declares no alpha (alpha_source); m is the number of confirmatory tests that have a p-value, counted by the engine, and m_declared is the size of the family the plan wrote",
+    "multiplicity_pre_registered": "holm",
+    "tests": [
+      {
+        "analysis_id": "accuracy.gpt-6-luna",
+        "p_value": 0.0390625,
+        "p_holm": 0.078125,
+        "m": 2,
+        "m_declared": 4,
+        "alpha": 0.05,
+        "alpha_source": "engine_default",
+        "decision": "not_rejected"
+      },
+      {
+        "analysis_id": "accuracy.gpt-6.2-sol",
+        "p_value": 0.625,
+        "p_holm": 0.625,
+        "m": 2,
+        "m_declared": 4,
+        "alpha": 0.05,
+        "alpha_source": "engine_default",
+        "decision": "not_rejected"
+      }
+    ],
+    "equivalence": [
+      {
+        "analysis_id": "accuracy.gpt-6-luna",
+        "margin_pp": 5,
+        "interval_level": 0.975,
+        "equivalent": false
+      },
+      {
+        "analysis_id": "accuracy.gpt-6.2-sol",
+        "margin_pp": 5,
+        "interval_level": 0.975,
+        "equivalent": true
+      }
+    ]
+  },
+  "analyses": [
+    {
+      "id": "accuracy.gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_binary",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "reference": {
+        "condition": "en",
+        "correct": 193,
+        "n": 200,
+        "accuracy_pct": 96.5
+      },
+      "treatment": {
+        "condition": "pt",
+        "correct": 186,
+        "n": 200,
+        "accuracy_pct": 93.0
+      },
+      "table": {
+        "both_correct": 185,
+        "reference_only": 8,
+        "treatment_only": 1,
+        "both_wrong": 6,
+        "reference_only_ids": [
+          "r2q055",
+          "r2q057",
+          "r2q067",
+          "r2q097",
+          "r2q125",
+          "r2q154",
+          "r2q167",
+          "r2q182"
+        ],
+        "treatment_only_ids": [
+          "r2q077"
+        ]
+      },
+      "difference_pp": {
+        "estimate": -3.5,
+        "ci_low": -7.957627587495633,
+        "ci_high": 0.1706218795667458,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+      },
+      "difference_pp_bootstrap": {
+        "estimate": -3.5,
+        "ci_low": -7.035175879396985,
+        "ci_high": -0.48543689320388345,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "test": {
+        "name": "mcnemar_exact",
+        "two_sided": true,
+        "discordant": 9,
+        "p_value": 0.0390625,
+        "p_holm": 0.078125,
+        "family": "confirmatory",
+        "m": 2,
+        "alpha": 0.05,
+        "decision": "not_rejected"
+      },
+      "assumptions": [
+        "pairs are the same item under both conditions",
+        "items are treated as independent units"
+      ],
+      "notes": [
+        "the interval includes zero: no difference was detected; equivalence is judged only against the pre-registered margin (see equivalence)",
+        "33 groups hold more than one item; the Newcombe interval and the test treat items as independent, the bootstrap interval resamples groups"
+      ],
+      "equivalence": {
+        "margin_pp": 5,
+        "unit": "percentage_points",
+        "equivalent": false,
+        "rule": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence",
+        "pre_registered": true,
+        "intervals": [
+          {
+            "interval": "difference_pp",
+            "inside_margin": false
+          },
+          {
+            "interval": "difference_pp_bootstrap",
+            "inside_margin": false,
+            "nonzero_width": true
+          }
+        ],
+        "failed": [
+          "difference_pp",
+          "difference_pp_bootstrap"
+        ],
+        "interval_level": 0.975,
+        "k": 2,
+        "equivalence_interval_policy": {
+          "source": "plan_confidence_level",
+          "confidence_level": 0.975,
+          "additional_adjustment_applied": false,
+          "reason": "2 equivalence claims in a plan that declares no multiplicity families: the interval level is the one fixed in the plan (confidence_level), and the engine applied no additional adjustment, to avoid adjusting twice; what that level accounts for is stated by the plan, not by the engine"
+        }
+      }
+    },
+    {
+      "id": "accuracy.gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_binary",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "reference": {
+        "condition": "en",
+        "correct": 195,
+        "n": 200,
+        "accuracy_pct": 97.5
+      },
+      "treatment": {
+        "condition": "pt",
+        "correct": 193,
+        "n": 200,
+        "accuracy_pct": 96.5
+      },
+      "table": {
+        "both_correct": 192,
+        "reference_only": 3,
+        "treatment_only": 1,
+        "both_wrong": 4,
+        "reference_only_ids": [
+          "r2q055",
+          "r2q057",
+          "r2q067"
+        ],
+        "treatment_only_ids": [
+          "r2q163"
+        ]
+      },
+      "difference_pp": {
+        "estimate": -1.0,
+        "ci_low": -4.5685903876848055,
+        "ci_high": 2.1680103645867375,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+      },
+      "difference_pp_bootstrap": {
+        "estimate": -1.0,
+        "ci_low": -3.482587064676617,
+        "ci_high": 1.0309278350515463,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "test": {
+        "name": "mcnemar_exact",
+        "two_sided": true,
+        "discordant": 4,
+        "p_value": 0.625,
+        "p_holm": 0.625,
+        "family": "confirmatory",
+        "m": 2,
+        "alpha": 0.05,
+        "decision": "not_rejected"
+      },
+      "assumptions": [
+        "pairs are the same item under both conditions",
+        "items are treated as independent units"
+      ],
+      "notes": [
+        "the interval includes zero: no difference was detected; equivalence is judged only against the pre-registered margin (see equivalence)",
+        "33 groups hold more than one item; the Newcombe interval and the test treat items as independent, the bootstrap interval resamples groups"
+      ],
+      "equivalence": {
+        "margin_pp": 5,
+        "unit": "percentage_points",
+        "equivalent": true,
+        "rule": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence",
+        "pre_registered": true,
+        "intervals": [
+          {
+            "interval": "difference_pp",
+            "inside_margin": true
+          },
+          {
+            "interval": "difference_pp_bootstrap",
+            "inside_margin": true,
+            "nonzero_width": true
+          }
+        ],
+        "failed": [],
+        "interval_level": 0.975,
+        "k": 2,
+        "equivalence_interval_policy": {
+          "source": "plan_confidence_level",
+          "confidence_level": 0.975,
+          "additional_adjustment_applied": false,
+          "reason": "2 equivalence claims in a plan that declares no multiplicity families: the interval level is the one fixed in the plan (confidence_level), and the engine applied no additional adjustment, to avoid adjusting twice; what that level accounts for is stated by the plan, not by the engine"
+        }
+      }
+    },
+    {
+      "id": "input_tokens.gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_measure",
+      "measure": "input_tokens",
+      "unit": "tokens",
+      "base": "input",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "missing_measure_pairs": 0,
+      "reference": {
+        "condition": "en",
+        "total": 38833,
+        "mean": 194.165,
+        "median": 191.0
+      },
+      "treatment": {
+        "condition": "pt",
+        "total": 44781,
+        "mean": 223.905,
+        "median": 223.0
+      },
+      "difference": {
+        "estimate": 29.74,
+        "ci_low": 27.223880597014926,
+        "ci_high": 32.28934010152284,
+        "unit": "tokens",
+        "definition": "mean treatment minus mean reference",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "median_difference": 28.0,
+      "relative_difference_pct": {
+        "estimate": 15.31686967270105,
+        "ci_low": 14.182754852474378,
+        "ci_high": 16.43961661341853,
+        "unit": "percent",
+        "definition": "(mean treatment / mean reference - 1) * 100",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "assumptions": [
+        "the bootstrap unit is independent of the others",
+        "input and output tokens are never summed"
+      ],
+      "notes": []
+    },
+    {
+      "id": "input_tokens.gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_measure",
+      "measure": "input_tokens",
+      "unit": "tokens",
+      "base": "input",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "missing_measure_pairs": 0,
+      "reference": {
+        "condition": "en",
+        "total": 38833,
+        "mean": 194.165,
+        "median": 191.0
+      },
+      "treatment": {
+        "condition": "pt",
+        "total": 44781,
+        "mean": 223.905,
+        "median": 223.0
+      },
+      "difference": {
+        "estimate": 29.74,
+        "ci_low": 27.223880597014926,
+        "ci_high": 32.28934010152284,
+        "unit": "tokens",
+        "definition": "mean treatment minus mean reference",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "median_difference": 28.0,
+      "relative_difference_pct": {
+        "estimate": 15.31686967270105,
+        "ci_low": 14.182754852474378,
+        "ci_high": 16.43961661341853,
+        "unit": "percent",
+        "definition": "(mean treatment / mean reference - 1) * 100",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "assumptions": [
+        "the bootstrap unit is independent of the others",
+        "input and output tokens are never summed"
+      ],
+      "notes": []
+    }
+  ],
+  "provenance": {
+    "python": "3.13.18",
+    "analysis_py_sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+    "legacy_plans_sha256": "3e3aeeea5a2eff2fe023eac5bce443ad12f371c2f2d0556c45c238af6859dc07",
+    "inputs": {
+      "plan": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+      "observations": "41b9367c00462b8243dee2dca9956ee470b8b523f6aed712abbc05975ed8fbd3",
+      "manifest": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+      "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+    }
+  }
+}

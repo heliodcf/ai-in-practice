@@ -1,0 +1,13 @@
+{
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.2-sol"
+  ],
+  "max_output_tokens": 300,
+  "estimated_calls": {
+    "gpt-6-luna": 400,
+    "gpt-6.2-sol": 400
+  },
+  "time_limit_min": 30,
+  "data_access": "huggingface_datasets"
+}

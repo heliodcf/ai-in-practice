@@ -1,0 +1,27 @@
+{
+  "schema": "ai-in-practice.analysis/1",
+  "experiment_id": "another-language-replication",
+  "run_id": "run-0768c0f5cd3d",
+  "confidence_level": 0.975,
+  "validation": {
+    "status": "block",
+    "issues": [
+      {
+        "level": "block",
+        "code": "run_incomplete",
+        "message": "run_complete is False (stop_reason: settings_rejected)"
+      }
+    ]
+  },
+  "analyses": [],
+  "provenance": {
+    "python": "3.13.18",
+    "analysis_py_sha256": "878915f907464e4c21d27197d476ad0528c94e54f667b597807e7b9a2275302d",
+    "inputs": {
+      "plan": "feadde2828abce15c5a10a98c0b40e40ba591da1549c249d4ea39c5ec3fc548e",
+      "observations": "12b5c35e9474a568135b1767c977758fe1e7eb0b03d95738e3aea6c47574c2c0",
+      "manifest": "1f222045fb022f5900c9c214dd560625c33c4d90ea33af57a6a64c895e44e636",
+      "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "plan_sha256": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+  "spec_sha256": "d4e097c1c346382ec30bc3a31526d59216f1d6f17232e526dae5be7fe27d9d41",
+  "run_py_sha256": "977774d6c4d12943e4a600d27ff7a1b1e7472e3ce43053538e34fc7b67bee4f5",
+  "approved_on": "2026-12-04",
+  "before_data": false,
+  "before_model_answers": false,
+  "collection_attempts_before_approval": 1,
+  "confirmatory_analyses": [],
+  "declared_confirmatory": [
+    "accuracy.gpt-6-luna",
+    "accuracy.gpt-6.2-sol",
+    "input_tokens.gpt-6-luna",
+    "input_tokens.gpt-6.2-sol"
+  ],
+  "historical_classification": {
+    "source": "results/analysis.json",
+    "analysis_sha256": "bbc6ccbbfb79821b8c625137c8b6293d2be37898daa62cbffa44e2f15f55a165",
+    "engine_sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+    "preregistered_list_sha256": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc",
+    "rule": {
+      "name": "declared_in_approved_plan",
+      "description": "Rule in force when the study ran: every analysis that the approved plan declared confirmatory was passed to the engine as pre-registered (results/preregistered.json) and labelled confirmatory. That rule did not examine model answers returned by earlier collection attempts, nor changes to the collection code between plan approvals."
+    },
+    "analyses": [
+      {
+        "id": "accuracy.gpt-6-luna",
+        "label": "confirmatory"
+      },
+      {
+        "id": "accuracy.gpt-6.2-sol",
+        "label": "confirmatory"
+      },
+      {
+        "id": "input_tokens.gpt-6-luna",
+        "label": "confirmatory"
+      },
+      {
+        "id": "input_tokens.gpt-6.2-sol",
+        "label": "confirmatory"
+      }
+    ],
+    "confirmatory": [
+      "accuracy.gpt-6-luna",
+      "accuracy.gpt-6.2-sol",
+      "input_tokens.gpt-6-luna",
+      "input_tokens.gpt-6.2-sol"
+    ]
+  },
+  "current_methodological_assessment": {
+    "rule": {
+      "name": "exposure_and_material_change",
+      "description": "Rule in force today: an analysis is confirmatory only if the plan was approved before any model answered in this study, or if nothing material in the protocol (plan, spec, collection code) changed after a model answered, or if the owner recorded a justification at the plan approval. Otherwise it is exploratory."
+    },
+    "assessed_on": "2026-12-22",
+    "overall": "exploratory",
+    "analyses": [
+      {
+        "id": "accuracy.gpt-6-luna",
+        "label": "exploratory",
+        "reason": "material_change_after_model_answers"
+      },
+      {
+        "id": "accuracy.gpt-6.2-sol",
+        "label": "exploratory",
+        "reason": "material_change_after_model_answers"
+      },
+      {
+        "id": "input_tokens.gpt-6-luna",
+        "label": "exploratory",
+        "reason": "material_change_after_model_answers"
+      },
+      {
+        "id": "input_tokens.gpt-6.2-sol",
+        "label": "exploratory",
+        "reason": "material_change_after_model_answers"
+      }
+    ],
+    "model_answers_before_plan_approval": true,
+    "attempts_before_plan_approval": [
+      {
+        "started_at": "2026-12-04T18:36:35.073Z",
+        "status": "concluida",
+        "model_calls": 2,
+        "model_calls_answered": null,
+        "dataset_downloads": 18,
+        "model_output_tokens": 4,
+        "model_answered": true
+      }
+    ],
+    "material_change": {
+      "compared_with_plan_sha256": "feadde2828abce15c5a10a98c0b40e40ba591da1549c249d4ea39c5ec3fc548e",
+      "fields": [
+        {
+          "field": "models[gpt-6.2-sol].parameters",
+          "change": "changed",
+          "affects": [
+            "accuracy.gpt-6.2-sol",
+            "input_tokens.gpt-6.2-sol"
+          ]
+        },
+        {
+          "field": "practical_criterion",
+          "change": "changed",
+          "affects": "all"
+        },
+        {
+          "field": "prompt.response_format",
+          "change": "changed",
+          "affects": "all"
+        },
+        {
+          "field": "research_question",
+          "change": "changed",
+          "affects": "all"
+        },
+        {
+          "field": "run.py",
+          "change": "changed",
+          "affects": "all"
+        }
+      ]
+    },
+    "not_proven_by_records": [
+      "Whether any person read a model answer returned by an earlier attempt. The records show that an answer was returned and stored, not who saw it.",
+      "Why the protocol changed between plan approvals. The records show which files changed, not the intent.",
+      "Model calls made outside the recorded outbound proxy (another machine, the provider console, a notebook). They leave no record here.",
+      "Model answers seen in another study that used the same dataset and question. Only attempts of this study are counted."
+    ],
+    "differs_from_historical": true,
+    "why_they_differ": "The historical classification records what the rule of the time did: 4 analysis(es) declared in the approved plan were labelled confirmatory. The rule in force today assesses 4 of them as exploratory (material_change_after_model_answers). A model answer was returned in this study before the current plan was approved. Between the previous approved plan and the current one, 5 material field(s) of the protocol changed (models[gpt-6.2-sol].parameters, practical_criterion, prompt.response_format, research_question, run.py). The historical labels are kept as recorded; they are not rewritten, and no retroactive approval is given."
+  },
+  "limitations": {
+    "file": "results/limitations.json",
+    "sha256": "ff9bf0ef8b357822e821b219a679d2a79d7302ea3011840e91a435d7061835a1",
+    "declared_before_results_gate": false,
+    "restated_in": null,
+    "principal": "uncertainty_multiplicity",
+    "note": "This study has no recorded declaration of limitations made before a results gate. The file is the list of limitations written at the numbers step, after the results were known."
+  },
+  "dataset_version": {
+    "status": "not_verifiable",
+    "collected": null,
+    "declared_in_plan": "datasets-server rows, configs eng_Latn and por_Latn, split test (fallback: config default, split per language)",
+    "note": "The run manifest did not record the dataset version that was collected, so it cannot be checked against the plan. The version in the plan is a declaration, not a verified fact."
+  },
+  "artifact_origins": [
+    {
+      "file": "analysis-history.json",
+      "origin": "generated_at_publication",
+      "sha256": "625f26fe8899d22f243db81e195deb2c0306313b2ceb4c91d8aca841f717ebdc",
+      "verified_against": "computed from results/analysis.json and the files under analysis/history/"
+    },
+    {
+      "file": "analysis.py",
+      "origin": "original_stored_artifact",
+      "sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+      "verified_against": "provenance.analysis_py_sha256 of results/analysis.json"
+    },
+    {
+      "file": "analysis/history/run-01/analysis.json",
+      "origin": "original_stored_artifact",
+      "sha256": "7f26c65ed76c6dcdd0a0cffb8bc7aa5d79988ceefc66694d4ebb92686dfdac3c",
+      "verified_against": "SHA-256 recorded when the analysis was stored"
+    },
+    {
+      "file": "analysis/history/run-02/analysis.json",
+      "origin": "original_stored_artifact",
+      "sha256": "9129046e598dd25c38ba0da5be23002cabaf0fb66f48abcfe596ae5c16382b79",
+      "verified_against": "SHA-256 recorded when the analysis was stored"
+    },
+    {
+      "file": "analysis/history/run-03/analysis.json",
+      "origin": "original_stored_artifact",
+      "sha256": "a2f2aa7fbee84db8e4b5893df0323d8fab1bf56edd43c1de33df0afd8355db23",
+      "verified_against": "SHA-256 recorded when the analysis was stored"
+    },
+    {
+      "file": "collect.py",
+      "origin": "generated_at_publication",
+      "sha256": "523f10984a34524495eb94af89c3532b129fef9a7155847a0b0f767043d4de5d",
+      "verified_against": "copy of the guarded entry point of the collection at publication; it checks run_py_sha256 and runs run.py unchanged"
+    },
+    {
+      "file": "data/ACQUIRE.md",
+      "origin": "generated_at_publication",
+      "sha256": "f841d49d7788f9acad357346c3efb8d6e366bb2ae449ca4eedebaf6bf71118ee",
+      "verified_against": "written from the dataset and license fields of the plan"
+    },
+    {
+      "file": "data/LICENSE.md",
+      "origin": "generated_at_publication",
+      "sha256": "a52becf519f0719492f7585c808d6c712bb1444c574f64386de64a81e8170443",
+      "verified_against": "written from the dataset and license fields of the plan"
+    },
+    {
+      "file": "data/README.md",
+      "origin": "generated_at_publication",
+      "sha256": "40e06c5ea34078797ff9e7af65c7148747bf36f4defcd39cbc4b8b1b61158444",
+      "verified_against": "written from the dataset and license fields of the plan"
+    },
+    {
+      "file": "experiment-plan.json",
+      "origin": "original_stored_artifact",
+      "sha256": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+      "verified_against": "plan_sha256 recorded at the plan approval"
+    },
+    {
+      "file": "legacy_plans.json",
+      "origin": "generated_at_publication",
+      "sha256": "8e3335fd1d3d49caa7b7edebcbbacb1a0ac98ca29c31266d1b390310c0b92988",
+      "verified_against": "plan_coverage of results/analysis.json (plan SHA-256 and the public identifier of the historical plan, see public_export)"
+    },
+    {
+      "file": "requirements.txt",
+      "origin": "generated_at_publication",
+      "sha256": "329546b16ee66aaaecee2a20bef0521db6b6b603dfbb852ab50b8410d567d57a",
+      "verified_against": "copy of the dependency lock of the notebook image at publication"
+    },
+    {
+      "file": "results/analysis.json",
+      "origin": "derived_export",
+      "sha256": "9bc84046ad17812ddb560eb5c040b9f8062190b788a634f28ee95037b4966fcb",
+      "verified_against": "public export of the stored file (its SHA-256, recorded when the file was stored, is in original_sha256 and in public_export); only these fields were mapped: plan_coverage.legacy_plan (1 text value); every other byte is the stored one; the stored original is not published",
+      "original_sha256": "bbc6ccbbfb79821b8c625137c8b6293d2be37898daa62cbffa44e2f15f55a165"
+    },
+    {
+      "file": "results/claims.json",
+      "origin": "derived_export",
+      "sha256": "4c2c5757f268560fe57614515c52c01ab4dc21022a2048e3d293cf26013ccbb2",
+      "verified_against": "public export of the stored file (its SHA-256, recorded when the file was stored, is in original_sha256 and in public_export); only these fields were mapped: claims.*.source_artifact (36 text values); every other byte is the stored one; the stored original is not published",
+      "original_sha256": "ca9bc7f0ee723dd126898329077b18056bf79f8aadfe00c146ee29506a6480ab"
+    },
+    {
+      "file": "results/limitations.json",
+      "origin": "original_stored_artifact",
+      "sha256": "ff9bf0ef8b357822e821b219a679d2a79d7302ea3011840e91a435d7061835a1",
+      "verified_against": "SHA-256 recorded when the file was stored"
+    },
+    {
+      "file": "results/observations.csv",
+      "origin": "derived_export",
+      "sha256": "beb86678fb7bb420b34eaddfbd200ccde26b4014948d6c6587f7a59a8e945303",
+      "verified_against": "public export of the stored observations (provenance.inputs.observations of results/analysis.json); the internal file is not published"
+    },
+    {
+      "file": "results/preregistered.json",
+      "origin": "reconstructed_verified_by_sha256",
+      "sha256": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc",
+      "verified_against": "provenance.inputs.preregistered of results/analysis.json (the input file given to the engine was not stored; the list was rebuilt and has the recorded SHA-256)"
+    },
+    {
+      "file": "results/run_manifest.json",
+      "origin": "original_stored_artifact",
+      "sha256": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+      "verified_against": "provenance.inputs.manifest of results/analysis.json"
+    },
+    {
+      "file": "run.py",
+      "origin": "original_stored_artifact",
+      "sha256": "977774d6c4d12943e4a600d27ff7a1b1e7472e3ce43053538e34fc7b67bee4f5",
+      "verified_against": "run_py_sha256 recorded at the plan approval"
+    },
+    {
+      "file": "spec.public.json",
+      "origin": "derived_export",
+      "sha256": "c0e19c537e0fa242b82be2660889e0d5e8a610ebe8925cc687e0edc1fd01a75d",
+      "verified_against": "public export of the approved spec (spec_sha256 recorded at the plan approval); the internal spec is not published"
+    }
+  ],
+  "artifact_origins_note": "preregistration.json itself is generated at publication from the approval records; it is not a file that existed when the plan was approved. The plan that was approved is experiment-plan.json, byte for byte.",
+  "public_export": {
+    "schema": "ai-in-practice.public-export/1",
+    "note": "Internal labels and internal file references of the lab were replaced by public ones in the JSON fields listed here, and nowhere else. No numerical field was mapped. The stored originals are kept by the lab and are not published.",
+    "hash_roles": {
+      "historical_provenance": "original_sha256 is the SHA-256 of the file as it was stored, before the export. For results/analysis.json, historical_classification.analysis_sha256 and results_gate.analysis_sha256, when present, are that same hash. It is declared as provenance. The stored original is not in this folder, so this hash is not compared with any file here.",
+      "public_file_verification": "exported_sha256 is the SHA-256 of the file published in this folder. It is the hash in manifest.json and in artifact_origins, and the one to check the public file against.",
+      "unchanged_outside_mapped_fields": "masked_sha256 is the SHA-256 of the file after every text value at the JSON paths listed in mapped_fields is replaced by the fixed token \"[mapped field]\" (quotes included, nothing else touched). The stored original and the public file give the same value, so it shows that only the listed fields changed. Anyone can recompute it from the public file; the lab can recompute it from the stored original. It is a consistency check inside the folder; the anchor against a joint change of file and record is the git history of the public repository."
+    },
+    "historical_plan_identifier": {
+      "value": "historical plan debb2200c003",
+      "rule": "the words \"historical plan\" and the first 12 characters of the SHA-256 of experiment-plan.json",
+      "plan_sha256": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6"
+    },
+    "files": [
+      {
+        "file": "legacy_plans.json",
+        "provenance": "generated_at_publication",
+        "original_sha256": null,
+        "exported_sha256": "8e3335fd1d3d49caa7b7edebcbbacb1a0ac98ca29c31266d1b390310c0b92988",
+        "masked_sha256": "8acf1f7b059ef2631b4f65d4d0f6466b64bb1a8f0794494ce942483fb5269a9f",
+        "mapped_fields": [
+          {
+            "rule": "historical-plan-label",
+            "json_path": "plans.*",
+            "fields_mapped": 1,
+            "public_values": [
+              "historical plan debb2200c003"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "results/analysis.json",
+        "provenance": "public_export_of_stored_artifact",
+        "original_sha256": "bbc6ccbbfb79821b8c625137c8b6293d2be37898daa62cbffa44e2f15f55a165",
+        "exported_sha256": "9bc84046ad17812ddb560eb5c040b9f8062190b788a634f28ee95037b4966fcb",
+        "masked_sha256": "9621fa3a91446ce623731f67d19a6a604343c394aa705eea3aef8771ef67f88a",
+        "mapped_fields": [
+          {
+            "rule": "historical-plan-label",
+            "json_path": "plan_coverage.legacy_plan",
+            "fields_mapped": 1,
+            "public_values": [
+              "historical plan debb2200c003"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "results/claims.json",
+        "provenance": "public_export_of_stored_artifact",
+        "original_sha256": "ca9bc7f0ee723dd126898329077b18056bf79f8aadfe00c146ee29506a6480ab",
+        "exported_sha256": "4c2c5757f268560fe57614515c52c01ab4dc21022a2048e3d293cf26013ccbb2",
+        "masked_sha256": "2b4dded37ee717f7ac346fa60d498d96465e5494227a4aa1c6c594434e934e49",
+        "mapped_fields": [
+          {
+            "rule": "claim-source-reference",
+            "json_path": "claims.*.source_artifact",
+            "fields_mapped": 36,
+            "public_values": [
+              "https://arxiv.org/abs/2308.16884",
+              "https://github.com/facebookresearch/belebele",
+              "results/analysis.json"
+            ]
+          }
+        ]
+      }
+    ],
+    "not_mapped": [
+      {
+        "file": "analysis.py",
+        "sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+        "reason": "Two comments in it mention the lab's internal name for this study. They are left as they are because changing them would change the hash of the engine.",
+        "lines": [
+          {
+            "line": 1146,
+            "line_sha256": "62cd5183d80697c6e62eddd08889a846e77f35d5e171b4a7a3c982e54115e673"
+          },
+          {
+            "line": 1249,
+            "line_sha256": "082a496374794a5ac87ecaed494a2bf5f28e04039878b64824be5c08e15def5f"
+          }
+        ]
+      }
+    ]
+  }
+}

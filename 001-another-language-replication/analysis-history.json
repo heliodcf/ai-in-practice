@@ -1,0 +1,187 @@
+{
+  "schema": "ai-in-practice.analysis-history/1",
+  "reference": "run-03",
+  "roles": {
+    "aborted": "The analysis was blocked by the data contract (validation.status is \"block\"): it produced no statistical result and is not a valid analysis of the study.",
+    "superseded": "A valid analysis of the study that a later analysis replaced as the reference. It is kept as recorded.",
+    "historical_reference": "The analysis of record of the study: the last valid analysis made when the study ran, kept as recorded. When one interval is quoted as the reference, it is the one of this analysis.",
+    "current_reanalysis": "A new analytical run over the same historical observations, made after the plan became a historical plan. It does not replace the historical analyses. When present it is results/analysis.json, the file the notebook reproduces."
+  },
+  "entries": [
+    {
+      "id": "run-01",
+      "file": "analysis/history/run-01/analysis.json",
+      "sha256": "7f26c65ed76c6dcdd0a0cffb8bc7aa5d79988ceefc66694d4ebb92686dfdac3c",
+      "bytes": 906,
+      "role": "aborted",
+      "recorded_on": "2026-12-04",
+      "engine_sha256": "878915f907464e4c21d27197d476ad0528c94e54f667b597807e7b9a2275302d",
+      "python": "3.13.18",
+      "inputs": {
+        "plan": "feadde2828abce15c5a10a98c0b40e40ba591da1549c249d4ea39c5ec3fc548e",
+        "observations": "12b5c35e9474a568135b1767c977758fe1e7eb0b03d95738e3aea6c47574c2c0",
+        "manifest": "1f222045fb022f5900c9c214dd560625c33c4d90ea33af57a6a64c895e44e636",
+        "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+      },
+      "validation_status": "block",
+      "blocking_codes": [
+        "run_incomplete"
+      ],
+      "plan_read_as_historical": false
+    },
+    {
+      "id": "run-02",
+      "file": "analysis/history/run-02/analysis.json",
+      "sha256": "9129046e598dd25c38ba0da5be23002cabaf0fb66f48abcfe596ae5c16382b79",
+      "bytes": 8067,
+      "role": "superseded",
+      "recorded_on": "2026-12-04",
+      "engine_sha256": "878915f907464e4c21d27197d476ad0528c94e54f667b597807e7b9a2275302d",
+      "python": "3.13.18",
+      "inputs": {
+        "plan": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+        "observations": "41b9367c00462b8243dee2dca9956ee470b8b523f6aed712abbc05975ed8fbd3",
+        "manifest": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+        "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+      },
+      "validation_status": "pass",
+      "blocking_codes": [],
+      "plan_read_as_historical": false
+    },
+    {
+      "id": "run-03",
+      "file": "analysis/history/run-03/analysis.json",
+      "sha256": "a2f2aa7fbee84db8e4b5893df0323d8fab1bf56edd43c1de33df0afd8355db23",
+      "bytes": 10302,
+      "role": "historical_reference",
+      "recorded_on": "2026-12-04",
+      "engine_sha256": "940a2000a180c603eae030363210c958929215ab4c7cb7126f5df7733238efaf",
+      "python": "3.13.18",
+      "inputs": {
+        "plan": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+        "observations": "41b9367c00462b8243dee2dca9956ee470b8b523f6aed712abbc05975ed8fbd3",
+        "manifest": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+        "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+      },
+      "validation_status": "pass",
+      "blocking_codes": [],
+      "plan_read_as_historical": false
+    },
+    {
+      "id": "run-04",
+      "file": "results/analysis.json",
+      "sha256": "9bc84046ad17812ddb560eb5c040b9f8062190b788a634f28ee95037b4966fcb",
+      "bytes": 20929,
+      "role": "current_reanalysis",
+      "recorded_on": "2026-12-09",
+      "engine_sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+      "python": "3.13.18",
+      "inputs": {
+        "plan": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+        "observations": "41b9367c00462b8243dee2dca9956ee470b8b523f6aed712abbc05975ed8fbd3",
+        "manifest": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+        "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+      },
+      "validation_status": "warn",
+      "blocking_codes": [],
+      "plan_read_as_historical": true
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "run-02",
+      "to": "run-03",
+      "same_inputs": true,
+      "engine_changed": true,
+      "invariant": [
+        "counts",
+        "estimates",
+        "raw_p_values"
+      ],
+      "changed": [
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "field": "difference_pp.ci_low",
+          "from": -7.8347198889826535,
+          "to": -7.957627587495633
+        },
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "field": "difference_pp.ci_high",
+          "from": -0.0237395612936786,
+          "to": 0.1706218795667458
+        },
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "field": "difference_pp.method",
+          "from": "Newcombe hybrid score interval for paired proportions (1998, method 10)",
+          "to": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+        },
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "field": "notes[0]",
+          "from": "33 groups hold more than one item; this interval and test treat items as independent",
+          "to": "the interval includes zero: no difference was detected; equivalence is judged only against the pre-registered margin (see equivalence)"
+        },
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "field": "equivalence.rule",
+          "from": "equivalent when the confidence interval of the difference lies entirely inside +/- margin",
+          "to": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence"
+        },
+        {
+          "analysis": "accuracy.gpt-6.2-sol",
+          "field": "difference_pp.ci_low",
+          "from": -4.405356152959061,
+          "to": -4.5685903876848055
+        },
+        {
+          "analysis": "accuracy.gpt-6.2-sol",
+          "field": "difference_pp.ci_high",
+          "from": 1.9525694194412957,
+          "to": 2.1680103645867375
+        },
+        {
+          "analysis": "accuracy.gpt-6.2-sol",
+          "field": "difference_pp.method",
+          "from": "Newcombe hybrid score interval for paired proportions (1998, method 10)",
+          "to": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+        },
+        {
+          "analysis": "accuracy.gpt-6.2-sol",
+          "field": "notes[1]",
+          "from": "33 groups hold more than one item; this interval and test treat items as independent",
+          "to": "33 groups hold more than one item; the Newcombe interval and the test treat items as independent, the bootstrap interval resamples groups"
+        },
+        {
+          "analysis": "accuracy.gpt-6.2-sol",
+          "field": "equivalence.rule",
+          "from": "equivalent when the confidence interval of the difference lies entirely inside +/- margin",
+          "to": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence"
+        }
+      ],
+      "zero_crossing_changed": [
+        {
+          "analysis": "accuracy.gpt-6-luna",
+          "interval": "difference_pp",
+          "from": "excludes_zero",
+          "to": "includes_zero"
+        }
+      ]
+    },
+    {
+      "from": "run-03",
+      "to": "run-04",
+      "same_inputs": true,
+      "engine_changed": true,
+      "invariant": [
+        "counts",
+        "estimates",
+        "raw_p_values",
+        "interval_limits"
+      ],
+      "changed": [],
+      "zero_crossing_changed": []
+    }
+  ]
+}

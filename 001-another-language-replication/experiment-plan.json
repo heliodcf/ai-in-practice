@@ -1,0 +1,77 @@
+{
+  "schema": "ai-in-practice.plan/1",
+  "version": 2,
+  "changes": [
+    {
+      "field": "models[id=gpt-6.2-sol].parameters",
+      "from": "{\"temperature\": 0, \"reasoning_effort\": \"none\", \"max_completion_tokens\": 300}",
+      "to": "{\"max_completion_tokens\": 300} (API defaults: no temperature, no reasoning_effort)",
+      "reason": "Settings check rejected: gpt-6.2-sol returns HTTP 400 for reasoning_effort none (supports low, medium, high, xhigh). In round 1 it ran with API defaults on all calls, so each model now uses its round-1 settings. Before this amendment 2 check calls were made (1 gpt-6-luna answer, 1 rejected gpt-6.2-sol call); no outcome was analyzed. That check is excluded whatever its answer: only the amended run, in a fresh results directory, is scored; run.py resets raw files at start."
+    },
+    {
+      "field": "practical_criterion",
+      "from": "accuracy equivalence decided by the passage percentile bootstrap interval only (nonzero width)",
+      "to": "accuracy equivalence requires both the passage bootstrap interval (nonzero width) and the paired Newcombe interval at 97.5% inside -5 to +5 points",
+      "reason": "External review: if all disagreements come from one passage, resampling passages can give a narrow interval inside the margins without measuring that variation. The Newcombe interval (computed in run.py from the paired counts) guards against sparse disagreement; the passage interval stays because Newcombe ignores clustering. If either is unavailable or fails, equivalence is not established."
+    },
+    {
+      "field": "research_question",
+      "from": "accuracy and input tokens in Portuguese vs English on the same paired prompts",
+      "to": "same, stating that instructions and answer labels are English in both conditions and that the whole request is counted for tokens",
+      "reason": "External review: only the passage, question and options change language; the template is unchanged, so the question now says what is compared."
+    },
+    {
+      "field": "prompt.response_format",
+      "from": "standalone letter with ASCII boundaries",
+      "to": "standalone letter with Unicode-aware boundaries",
+      "reason": "Bug fix found in review: an accented Portuguese word starting with C (for example Calculo with an accented a) was read as the answer C. Fixtures in run.py check this before any request."
+    }
+  ],
+  "research_question": "On new Belebele passages, with the same English instructions and answer labels in both conditions, for each model, is accuracy on the Portuguese items equivalent to accuracy on the English items within plus or minus 5 percentage points, and do total input tokens per request (whole request counted) exceed the English totals by more than 5 percent on the same paired prompts?",
+  "hypothesis": "For each model, accuracy in Portuguese is equivalent to English within 5 percentage points (two one-sided tests), and Portuguese uses more input tokens than English, with a relative increase above 5 percent (one-sided).",
+  "direction": "two-sided",
+  "unit_of_observation": "one question answered by one model in one language",
+  "population": "Belebele reading-comprehension questions that appear once in both the English and the Portuguese version (unique key) with the same correct option position in both, on passages not used in the first round. Each language must download in full (rows equal to the reported total) before sampling.",
+  "dataset": {
+    "name": "facebook/belebele",
+    "version": "datasets-server rows, configs eng_Latn and por_Latn, split test (fallback: config default, split per language)",
+    "source_url": "https://huggingface.co/datasets/facebook/belebele",
+    "license": { "id": "CC-BY-SA-4.0", "url": "https://github.com/facebookresearch/belebele", "redistribution": "aggregates_only" }
+  },
+  "sampling": { "method": "random", "n_items": 200, "seed": 20261204, "groups": "questions that share a passage (link)" },
+  "models": [
+    { "id": "gpt-6-luna", "parameters": { "temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 300 } },
+    { "id": "gpt-6.2-sol", "parameters": { "max_completion_tokens": 300 } }
+  ],
+  "prompt": {
+    "template_ref": "run.py:build_message",
+    "response_format": "one letter A-D. Primary scoring (run.py:read_letter), stricter than the first round: valid only if the reply contains exactly one distinct standalone capital letter among A, B, C, D (standalone = not adjacent to any Unicode letter, digit or underscore); any other reply is invalid and counted as wrong. The first-round parser (run.py:read_letter_round1) is computed for every call and reported as exploratory only."
+  },
+  "manipulated_variable": { "name": "language", "conditions": ["en", "pt"], "reference_condition": "en" },
+  "controls": [
+    "same items in both languages",
+    "same task, instruction and message template as the first round; new passages; stricter primary answer parser",
+    "the 200 first-round questions are excluded together with their whole passages (all questions sharing any of their links), embedded in run.py as FIRST_ROUND_KEYS, so no question or passage is reused; every first-round key must resolve in the downloaded data before sampling, and the manifest records the overlap, which must be zero",
+    "only the registered model settings: each model must answer one planned job with them before bulk collection starts for any model; if that check fails, the run stops",
+    "the run stops before any model call if either language does not download in full"
+  ],
+  "repetitions": 1,
+  "analyses": [
+    { "id": "accuracy.gpt-6-luna", "kind": "paired_binary", "model": "gpt-6-luna", "conditions": ["en", "pt"], "role": "primary", "confirmatory": true },
+    { "id": "accuracy.gpt-6.2-sol", "kind": "paired_binary", "model": "gpt-6.2-sol", "conditions": ["en", "pt"], "role": "primary", "confirmatory": true },
+    { "id": "input_tokens.gpt-6-luna", "kind": "paired_measure", "measure": "input_tokens", "model": "gpt-6-luna", "conditions": ["en", "pt"], "role": "primary", "confirmatory": true },
+    { "id": "input_tokens.gpt-6.2-sol", "kind": "paired_measure", "measure": "input_tokens", "model": "gpt-6.2-sol", "conditions": ["en", "pt"], "role": "primary", "confirmatory": true }
+  ],
+  "confidence_level": 0.975,
+  "bootstrap": { "resamples": 10000, "seed": 20261205, "unit": "group" },
+  "multiplicity": {
+    "method": "holm",
+    "family": ["accuracy.gpt-6-luna", "accuracy.gpt-6.2-sol", "input_tokens.gpt-6-luna", "input_tokens.gpt-6.2-sol"]
+  },
+  "equivalence_margins": [
+    { "analysis_id": "accuracy.gpt-6-luna", "margin": 5, "unit": "percentage_points" },
+    { "analysis_id": "accuracy.gpt-6.2-sol", "margin": 5, "unit": "percentage_points" }
+  ],
+  "exclusion_policy": { "technical_error": "exclude_pair", "invalid": "count_as_wrong", "max_retries": 2, "timeout_s": 60 },
+  "practical_criterion": "Bonferroni 97.5% intervals decide (4 tests); Holm p-values do not. Accuracy (pt minus en): equivalent only if both the passage percentile bootstrap interval (nonzero width) and the paired Newcombe interval lie within -5 to +5 points; else equivalence not established; report estimate, intervals, paired counts. Tokens: increase = 100 x (sum pt / sum en - 1) on pairs with both counts; confirmed only if its passage bootstrap interval is defined, has nonzero width and lower bound above 5%; else report ratio, token pairs, passages. 95% intervals are descriptive."
+}
