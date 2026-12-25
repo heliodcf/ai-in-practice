@@ -1,0 +1,15 @@
+{
+  "schema": "ai-in-practice.limitations/1",
+  "items": [
+    { "category": "sample", "status": "applicable", "justification": "200 new questions from one benchmark; only 9 (gpt-6-luna) and 4 (gpt-6.2-sol) questions were answered differently across the two languages, so each estimate rests on few disagreements.", "impact": "medium" },
+    { "category": "dependence_ceiling_floor", "status": "applicable", "justification": "Both models score above 90% in both languages, leaving little room to see a drop. 33 passages hold more than one question; the Newcombe interval and McNemar test treat questions as independent, the bootstrap resamples passages.", "impact": "high" },
+    { "category": "contamination", "status": "unknown", "justification": "Belebele is public since 2023 and may be in the training data of both models; the run cannot tell whether answers come from reading or memory.", "impact": "medium" },
+    { "category": "prompt_sensitivity", "status": "applicable", "justification": "One prompt template with English instructions and labels in both conditions, one translation per question, and a strict answer parser; other wording could change results.", "impact": "medium" },
+    { "category": "api_variability", "status": "applicable", "justification": "One run per question. gpt-6.2-sol rejected the registered settings and ran with API defaults (no temperature control), as in round 1; its answers may vary between runs.", "impact": "medium" },
+    { "category": "failures_exclusions", "status": "not_applicable", "justification": "No technical errors, no invalid answers, no excluded pairs; the run completed all planned calls." },
+    { "category": "generalization", "status": "applicable", "justification": "One reading-comprehension benchmark, Portuguese only, two OpenAI models; results do not extend to other tasks, languages, models or to fully Portuguese prompts.", "impact": "high" },
+    { "category": "uncertainty_multiplicity", "status": "applicable", "justification": "Four confirmatory tests. For gpt-6-luna the two pre-registered intervals disagree on zero (Newcombe includes it, the passage bootstrap does not) and the unadjusted p-value is above a Bonferroni threshold for four tests, so neither equivalence nor a drop is established.", "impact": "high" },
+    { "category": "ground_truth", "status": "not_applicable", "justification": "Answer key comes from the dataset, with the same correct option in both languages." }
+  ],
+  "principal": "uncertainty_multiplicity"
+}

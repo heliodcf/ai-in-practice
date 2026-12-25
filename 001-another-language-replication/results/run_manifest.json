@@ -1,0 +1,34 @@
+{
+  "calls_used": 818,
+  "conditions": [
+    "en",
+    "pt"
+  ],
+  "dataset_complete": true,
+  "experiment_id": "another-language-replication",
+  "first_round_keys_resolved": 200,
+  "first_round_keys_sha256": "68a7c4108c39ccfa9aa9058691d577879d271c2691335baf79164f1529c6b80b",
+  "first_round_overlap_passages": 0,
+  "first_round_overlap_questions": 0,
+  "first_round_passages": 179,
+  "first_round_questions": 200,
+  "items_sampled": 200,
+  "max_calls": 1000,
+  "model_settings": {
+    "gpt-6-luna": {
+      "reasoning_effort": "none",
+      "temperature": 0
+    },
+    "gpt-6.2-sol": {}
+  },
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.2-sol"
+  ],
+  "repetitions": 1,
+  "run_complete": true,
+  "run_id": "run-e4dbf2082634",
+  "schema": "ai-in-practice.run/1",
+  "seed": 20261204,
+  "stop_reason": null
+}

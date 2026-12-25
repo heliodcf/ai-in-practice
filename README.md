@@ -12,7 +12,9 @@ By Hélio Cunha.
 
 ## Studies
 
-No experiment has been published yet.
+| # | Experiment | Question | Pre-registered | Video |
+|---|---|---|---|---|
+| [001](001-another-language-replication/) | Reading comprehension in Portuguese vs English: an exploratory replication on Belebele | On new Belebele passages, with English instructions in both conditions: for each model, is accuracy in Portuguese equivalent to accuracy in English within 5 percentage points, and do Portuguese requests use more than 5 percent more input tokens? | no (exploratory) | pending |
 
 - **Pre-registered: yes** means the folder's `preregistration.json` records that the plan was approved, with the
   SHA-256 of the experiment plan and of the code, before any data was collected for the study and before any model

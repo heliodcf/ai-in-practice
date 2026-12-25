@@ -1,0 +1,141 @@
+{
+  "schema": "ai-in-practice.manifest/1",
+  "folder": "001-another-language-replication",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ad37e95924ba81a02573642595c961908bb4932c18558f4bc0362da8512fbb8b",
+      "bytes": 35088
+    },
+    {
+      "path": "analysis-history.json",
+      "sha256": "625f26fe8899d22f243db81e195deb2c0306313b2ceb4c91d8aca841f717ebdc",
+      "bytes": 8347
+    },
+    {
+      "path": "analysis.ipynb",
+      "sha256": "2a7fe25cfee31a609a6ebf572aa9a3726674f57ba4de19964682fb625cf8cff8",
+      "bytes": 193206
+    },
+    {
+      "path": "analysis.py",
+      "sha256": "ab7d66fc728c51fc50bc1ee2de312f3e2e6d537de90683fa63c49d199695bd81",
+      "bytes": 159638
+    },
+    {
+      "path": "analysis/history/run-01/analysis.json",
+      "sha256": "7f26c65ed76c6dcdd0a0cffb8bc7aa5d79988ceefc66694d4ebb92686dfdac3c",
+      "bytes": 906
+    },
+    {
+      "path": "analysis/history/run-02/analysis.json",
+      "sha256": "9129046e598dd25c38ba0da5be23002cabaf0fb66f48abcfe596ae5c16382b79",
+      "bytes": 8067
+    },
+    {
+      "path": "analysis/history/run-03/analysis.json",
+      "sha256": "a2f2aa7fbee84db8e4b5893df0323d8fab1bf56edd43c1de33df0afd8355db23",
+      "bytes": 10302
+    },
+    {
+      "path": "collect.py",
+      "sha256": "523f10984a34524495eb94af89c3532b129fef9a7155847a0b0f767043d4de5d",
+      "bytes": 9772
+    },
+    {
+      "path": "data/ACQUIRE.md",
+      "sha256": "f841d49d7788f9acad357346c3efb8d6e366bb2ae449ca4eedebaf6bf71118ee",
+      "bytes": 3473
+    },
+    {
+      "path": "data/LICENSE.md",
+      "sha256": "a52becf519f0719492f7585c808d6c712bb1444c574f64386de64a81e8170443",
+      "bytes": 1191
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "40e06c5ea34078797ff9e7af65c7148747bf36f4defcd39cbc4b8b1b61158444",
+      "bytes": 3994
+    },
+    {
+      "path": "experiment-plan.json",
+      "sha256": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+      "bytes": 7482
+    },
+    {
+      "path": "figures/accuracy-gpt-6-2-sol.png",
+      "sha256": "d93942dd4d5bede76ba360ea83025b15c0f716847f3f4cfd0feb3a6b91a7c023",
+      "bytes": 25493
+    },
+    {
+      "path": "figures/accuracy-gpt-6-luna.png",
+      "sha256": "7cb0945d6deadc91823a9ae3d045c2f1a1ca7b1fcd796b2f7ed94545c17a8fae",
+      "bytes": 24990
+    },
+    {
+      "path": "figures/input-tokens-gpt-6-2-sol.png",
+      "sha256": "101abde43a15ef3a58db0841738f82e8d499e0bd16b7f066d5cec1cbef56a886",
+      "bytes": 30661
+    },
+    {
+      "path": "figures/input-tokens-gpt-6-luna.png",
+      "sha256": "3bf01becfec782ab96427eb5444fc5f6b98a823f6d8bf39ebee1b0f9cae8825d",
+      "bytes": 30536
+    },
+    {
+      "path": "legacy_plans.json",
+      "sha256": "8e3335fd1d3d49caa7b7edebcbbacb1a0ac98ca29c31266d1b390310c0b92988",
+      "bytes": 169
+    },
+    {
+      "path": "preregistration.json",
+      "sha256": "55bb01667f428f22f4331490949765383e216b0d26445572ee23124cf5e6e0a6",
+      "bytes": 17305
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "329546b16ee66aaaecee2a20bef0521db6b6b603dfbb852ab50b8410d567d57a",
+      "bytes": 103527
+    },
+    {
+      "path": "results/analysis.json",
+      "sha256": "9bc84046ad17812ddb560eb5c040b9f8062190b788a634f28ee95037b4966fcb",
+      "bytes": 20929
+    },
+    {
+      "path": "results/claims.json",
+      "sha256": "4c2c5757f268560fe57614515c52c01ab4dc21022a2048e3d293cf26013ccbb2",
+      "bytes": 20306
+    },
+    {
+      "path": "results/limitations.json",
+      "sha256": "ff9bf0ef8b357822e821b219a679d2a79d7302ea3011840e91a435d7061835a1",
+      "bytes": 2510
+    },
+    {
+      "path": "results/observations.csv",
+      "sha256": "beb86678fb7bb420b34eaddfbd200ccde26b4014948d6c6587f7a59a8e945303",
+      "bytes": 144210
+    },
+    {
+      "path": "results/preregistered.json",
+      "sha256": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc",
+      "bytes": 99
+    },
+    {
+      "path": "results/run_manifest.json",
+      "sha256": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+      "bytes": 804
+    },
+    {
+      "path": "run.py",
+      "sha256": "977774d6c4d12943e4a600d27ff7a1b1e7472e3ce43053538e34fc7b67bee4f5",
+      "bytes": 47690
+    },
+    {
+      "path": "spec.public.json",
+      "sha256": "c0e19c537e0fa242b82be2660889e0d5e8a610ebe8925cc687e0edc1fd01a75d",
+      "bytes": 225
+    }
+  ]
+}

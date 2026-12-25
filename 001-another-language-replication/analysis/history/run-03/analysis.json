@@ -1,0 +1,312 @@
+{
+  "schema": "ai-in-practice.analysis/1",
+  "experiment_id": "another-language-replication",
+  "run_id": "run-e4dbf2082634",
+  "confidence_level": 0.975,
+  "validation": {
+    "status": "pass",
+    "issues": []
+  },
+  "analyses": [
+    {
+      "id": "accuracy.gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_binary",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "reference": {
+        "condition": "en",
+        "correct": 193,
+        "n": 200,
+        "accuracy_pct": 96.5
+      },
+      "treatment": {
+        "condition": "pt",
+        "correct": 186,
+        "n": 200,
+        "accuracy_pct": 93.0
+      },
+      "table": {
+        "both_correct": 185,
+        "reference_only": 8,
+        "treatment_only": 1,
+        "both_wrong": 6,
+        "reference_only_ids": [
+          "r2q055",
+          "r2q057",
+          "r2q067",
+          "r2q097",
+          "r2q125",
+          "r2q154",
+          "r2q167",
+          "r2q182"
+        ],
+        "treatment_only_ids": [
+          "r2q077"
+        ]
+      },
+      "difference_pp": {
+        "estimate": -3.5,
+        "ci_low": -7.957627587495633,
+        "ci_high": 0.1706218795667458,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+      },
+      "difference_pp_bootstrap": {
+        "estimate": -3.5,
+        "ci_low": -7.035175879396985,
+        "ci_high": -0.48543689320388345,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "test": {
+        "name": "mcnemar_exact",
+        "two_sided": true,
+        "discordant": 9,
+        "p_value": 0.0390625
+      },
+      "assumptions": [
+        "pairs are the same item under both conditions",
+        "items are treated as independent units"
+      ],
+      "notes": [
+        "the interval includes zero: no difference was detected; equivalence is judged only against the pre-registered margin (see equivalence)",
+        "33 groups hold more than one item; the Newcombe interval and the test treat items as independent, the bootstrap interval resamples groups"
+      ],
+      "equivalence": {
+        "margin_pp": 5,
+        "unit": "percentage_points",
+        "equivalent": false,
+        "rule": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence",
+        "pre_registered": true,
+        "intervals": [
+          {
+            "interval": "difference_pp",
+            "inside_margin": false
+          },
+          {
+            "interval": "difference_pp_bootstrap",
+            "inside_margin": false,
+            "nonzero_width": true
+          }
+        ],
+        "failed": [
+          "difference_pp",
+          "difference_pp_bootstrap"
+        ]
+      }
+    },
+    {
+      "id": "accuracy.gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_binary",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "reference": {
+        "condition": "en",
+        "correct": 195,
+        "n": 200,
+        "accuracy_pct": 97.5
+      },
+      "treatment": {
+        "condition": "pt",
+        "correct": 193,
+        "n": 200,
+        "accuracy_pct": 96.5
+      },
+      "table": {
+        "both_correct": 192,
+        "reference_only": 3,
+        "treatment_only": 1,
+        "both_wrong": 4,
+        "reference_only_ids": [
+          "r2q055",
+          "r2q057",
+          "r2q067"
+        ],
+        "treatment_only_ids": [
+          "r2q163"
+        ]
+      },
+      "difference_pp": {
+        "estimate": -1.0,
+        "ci_low": -4.5685903876848055,
+        "ci_high": 2.1680103645867375,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "Newcombe hybrid score interval for paired proportions (Newcombe 1998, method 10: Wilson score limits with the continuity-corrected phi)"
+      },
+      "difference_pp_bootstrap": {
+        "estimate": -1.0,
+        "ci_low": -3.482587064676617,
+        "ci_high": 1.0309278350515463,
+        "unit": "percentage_points",
+        "definition": "treatment accuracy minus reference accuracy",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "test": {
+        "name": "mcnemar_exact",
+        "two_sided": true,
+        "discordant": 4,
+        "p_value": 0.625
+      },
+      "assumptions": [
+        "pairs are the same item under both conditions",
+        "items are treated as independent units"
+      ],
+      "notes": [
+        "the interval includes zero: no difference was detected; equivalence is judged only against the pre-registered margin (see equivalence)",
+        "33 groups hold more than one item; the Newcombe interval and the test treat items as independent, the bootstrap interval resamples groups"
+      ],
+      "equivalence": {
+        "margin_pp": 5,
+        "unit": "percentage_points",
+        "equivalent": true,
+        "rule": "equivalent only when every interval of the difference lies entirely inside +/- margin: the Newcombe interval (difference_pp) and the percentile bootstrap interval (difference_pp_bootstrap), and the bootstrap interval has nonzero width; a zero-width bootstrap interval does not establish equivalence",
+        "pre_registered": true,
+        "intervals": [
+          {
+            "interval": "difference_pp",
+            "inside_margin": true
+          },
+          {
+            "interval": "difference_pp_bootstrap",
+            "inside_margin": true,
+            "nonzero_width": true
+          }
+        ],
+        "failed": []
+      }
+    },
+    {
+      "id": "input_tokens.gpt-6-luna",
+      "model": "gpt-6-luna",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_measure",
+      "measure": "input_tokens",
+      "unit": "tokens",
+      "base": "input",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "missing_measure_pairs": 0,
+      "reference": {
+        "condition": "en",
+        "total": 38833,
+        "mean": 194.165,
+        "median": 191.0
+      },
+      "treatment": {
+        "condition": "pt",
+        "total": 44781,
+        "mean": 223.905,
+        "median": 223.0
+      },
+      "difference": {
+        "estimate": 29.74,
+        "ci_low": 27.223880597014926,
+        "ci_high": 32.28934010152284,
+        "unit": "tokens",
+        "definition": "mean treatment minus mean reference",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "median_difference": 28.0,
+      "relative_difference_pct": {
+        "estimate": 15.31686967270105,
+        "ci_low": 14.182754852474378,
+        "ci_high": 16.43961661341853,
+        "unit": "percent",
+        "definition": "(mean treatment / mean reference - 1) * 100",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "assumptions": [
+        "the bootstrap unit is independent of the others",
+        "input and output tokens are never summed"
+      ],
+      "notes": []
+    },
+    {
+      "id": "input_tokens.gpt-6.2-sol",
+      "model": "gpt-6.2-sol",
+      "role": "primary",
+      "label": "confirmatory",
+      "kind": "paired_measure",
+      "measure": "input_tokens",
+      "unit": "tokens",
+      "base": "input",
+      "n_pairs": 200,
+      "excluded_pairs": 0,
+      "excluded_by_status": {
+        "technical_error": 0,
+        "invalid": 0
+      },
+      "invalid_counted_as_wrong": 0,
+      "missing_measure_pairs": 0,
+      "reference": {
+        "condition": "en",
+        "total": 38833,
+        "mean": 194.165,
+        "median": 191.0
+      },
+      "treatment": {
+        "condition": "pt",
+        "total": 44781,
+        "mean": 223.905,
+        "median": 223.0
+      },
+      "difference": {
+        "estimate": 29.74,
+        "ci_low": 27.223880597014926,
+        "ci_high": 32.28934010152284,
+        "unit": "tokens",
+        "definition": "mean treatment minus mean reference",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "median_difference": 28.0,
+      "relative_difference_pct": {
+        "estimate": 15.31686967270105,
+        "ci_low": 14.182754852474378,
+        "ci_high": 16.43961661341853,
+        "unit": "percent",
+        "definition": "(mean treatment / mean reference - 1) * 100",
+        "method": "paired percentile bootstrap, 10000 resamples, seed 20261205, resampling groups (167 units), quantile type 1"
+      },
+      "assumptions": [
+        "the bootstrap unit is independent of the others",
+        "input and output tokens are never summed"
+      ],
+      "notes": []
+    }
+  ],
+  "provenance": {
+    "python": "3.13.18",
+    "analysis_py_sha256": "940a2000a180c603eae030363210c958929215ab4c7cb7126f5df7733238efaf",
+    "inputs": {
+      "plan": "debb2200c003e119f71da7ad0fb7c99407abea5cb9bfedcf8be398ee44b303e6",
+      "observations": "41b9367c00462b8243dee2dca9956ee470b8b523f6aed712abbc05975ed8fbd3",
+      "manifest": "6b31fdacf0898e9699f56cc6bf92acb172ad963e535debe23efb4176acfb3d94",
+      "preregistered": "d63007c68dfacbafa8386de55c84856d4dc74d235dab171ed341ef6c878daddc"
+    }
+  }
+}
